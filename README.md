@@ -8,7 +8,7 @@ WSL の Ubuntu をまっさらな状態から開発環境にするための設�
 sudo apt update && sudo apt install -y git curl
 git clone https://github.com/Mikoshiba-Kyu/dotfiles ~/dotfiles
 ~/dotfiles/setup.sh
-exec bash
+exec zsh
 ```
 
 ## 手動で設定するもの
@@ -29,10 +29,12 @@ setup.sh で docker グループに入るので、反映には PowerShell で `w
 
 | ファイル | 役割 |
 | --- | --- |
-| `setup.sh` | apt パッケージ、設定ファイルのリンク、mise と言語の導入。何度実行しても同じ結果になる |
+| `setup.sh` | apt パッケージ、oh-my-zsh、設定ファイルのリンク、ログインシェルを zsh に変更、mise と言語の導入。何度実行しても同じ結果になる |
 | `apt-packages.txt` | OS レベルのパッケージ（1 行 1 つ、`#` でコメント） |
 | `mise/config.toml` | mise で管理する言語・ツール。`~/.config/mise/config.toml` にリンクされる |
-| `bash/bashrc` | 自分用のシェル設定。`~/.bashrc` の末尾から読み込まれる |
+| `zsh/zshrc` | `~/.zshrc` にリンクされる。oh-my-zsh の設定と mise の有効化 |
+| `zsh/devcontainers.zsh-theme` | DevContainer と同じ oh-my-zsh テーマ（devcontainers/features から MIT ライセンスでコピー） |
+| `bash/bashrc` | bash を使うとき用の設定。`~/.bashrc` の末尾から読み込まれる |
 
 ## 追加するとき
 
