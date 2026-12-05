@@ -15,6 +15,10 @@ echo "==> bashrc"
 LINE="[ -f $DOTFILES/bash/bashrc ] && . $DOTFILES/bash/bashrc"
 grep -qxF "$LINE" "$HOME/.bashrc" || echo "$LINE" >> "$HOME/.bashrc"
 
+echo "==> docker group"
+sudo groupadd -f docker
+sudo usermod -aG docker "$USER"
+
 echo "==> mise"
 [ -x "$HOME/.local/bin/mise" ] || curl -fsSL https://mise.run | sh
 "$HOME/.local/bin/mise" install

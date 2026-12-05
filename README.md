@@ -23,6 +23,7 @@ gh auth setup-git
 ```
 
 Docker は Windows 側の Docker Desktop を使う。Settings → Resources → WSL Integration で、このディストリを ON にする。
+setup.sh で docker グループに入るので、反映には PowerShell で `wsl --terminate <ディストリ名>` してから開き直す。
 
 ## 中身
 
