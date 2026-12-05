@@ -9,12 +9,16 @@ grep -vE '^\s*(#|$)' "$DOTFILES/apt-packages.txt" | xargs sudo apt-get install -
 
 echo "==> oh-my-zsh"
 [ -d "$HOME/.oh-my-zsh" ] || sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
+ZSH_CUSTOM="$HOME/.oh-my-zsh/custom"
+clone() { [ -d "$2" ] || git clone --depth 1 "$1" "$2"; }
+clone https://github.com/romkatv/powerlevel10k              "$ZSH_CUSTOM/themes/powerlevel10k"
+clone https://github.com/zsh-users/zsh-autosuggestions      "$ZSH_CUSTOM/plugins/zsh-autosuggestions"
+clone https://github.com/zsh-users/zsh-syntax-highlighting  "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
 
 echo "==> link"
 link() { mkdir -p "$(dirname "$2")"; ln -sfn "$1" "$2"; }
 link "$DOTFILES/mise/config.toml" "$HOME/.config/mise/config.toml"
 link "$DOTFILES/zsh/zshrc"         "$HOME/.zshrc"
-link "$DOTFILES/zsh/devcontainers.zsh-theme" "$HOME/.oh-my-zsh/custom/themes/devcontainers.zsh-theme"
 
 echo "==> bashrc"
 LINE="[ -f $DOTFILES/bash/bashrc ] && . $DOTFILES/bash/bashrc"

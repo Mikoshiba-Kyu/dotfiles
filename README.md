@@ -23,17 +23,18 @@ gh auth setup-git
 ```
 
 Docker は Windows 側の Docker Desktop を使う。Settings → Resources → WSL Integration で、このディストリを ON にする。
+
+プロンプトの powerlevel10k は記号を使うので、Windows Terminal のフォントを Nerd Font にしておく。
 setup.sh で docker グループに入るので、反映には PowerShell で `wsl --terminate <ディストリ名>` してから開き直す。
 
 ## 中身
 
 | ファイル | 役割 |
 | --- | --- |
-| `setup.sh` | apt パッケージ、oh-my-zsh、設定ファイルのリンク、ログインシェルを zsh に変更、mise と言語の導入。何度実行しても同じ結果になる |
+| `setup.sh` | apt パッケージ、oh-my-zsh と powerlevel10k・プラグイン、設定ファイルのリンク、ログインシェルを zsh に変更、mise と言語の導入。何度実行しても同じ結果になる |
 | `apt-packages.txt` | OS レベルのパッケージ（1 行 1 つ、`#` でコメント） |
 | `mise/config.toml` | mise で管理する言語・ツール。`~/.config/mise/config.toml` にリンクされる |
-| `zsh/zshrc` | `~/.zshrc` にリンクされる。oh-my-zsh の設定と mise の有効化 |
-| `zsh/devcontainers.zsh-theme` | DevContainer と同じ oh-my-zsh テーマ（devcontainers/features から MIT ライセンスでコピー） |
+| `zsh/zshrc` | `~/.zshrc` にリンクされる。oh-my-zsh（powerlevel10k、mikoshiba-dev-base と同じ構成）と mise の有効化 |
 | `bash/bashrc` | bash を使うとき用の設定。`~/.bashrc` の末尾から読み込まれる |
 
 ## 追加するとき
