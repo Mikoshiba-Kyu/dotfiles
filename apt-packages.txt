@@ -1,0 +1,6 @@
+# base
+build-essential
+ca-certificates
+curl
+git
+unzip

@@ -1,0 +1,32 @@
+# dotfiles
+
+WSL の Ubuntu をまっさらな状態から開発環境にするための設定とスクリプトです。
+
+## 使い方
+
+```bash
+sudo apt update && sudo apt install -y git curl
+git clone https://github.com/Mikoshiba-Kyu/dotfiles ~/dotfiles
+~/dotfiles/setup.sh
+exec bash
+```
+
+## 中身
+
+| ファイル | 役割 |
+| --- | --- |
+| `setup.sh` | apt パッケージ、設定ファイルのリンク、mise と言語の導入。何度実行しても同じ結果になる |
+| `apt-packages.txt` | OS レベルのパッケージ（1 行 1 つ、`#` でコメント） |
+| `mise/config.toml` | mise で管理する言語・ツール。`~/.config/mise/config.toml` にリンクされる |
+| `bash/bashrc` | 自分用のシェル設定。`~/.bashrc` の末尾から読み込まれる |
+| `git/gitconfig` | `~/.gitconfig` にリンクされる |
+
+## 追加するとき
+
+- OS のパッケージ: `apt-packages.txt` に追記して `sudo apt install`
+- 言語・CLI: `mise use -g <tool>@<version>`（リンク先のこのリポジトリが書き換わる）
+- 設定ファイル: このリポジトリに置き、`setup.sh` に `link` 行を追加
+
+変更したら commit して push する。
+
+秘密情報（トークン、秘密鍵など）は入れないこと。公開リポジトリです。

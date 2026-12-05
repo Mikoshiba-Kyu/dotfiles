@@ -1,0 +1,4 @@
+# mise
+eval "$("$HOME/.local/bin/mise" activate bash)"
+
+export EDITOR=vim
