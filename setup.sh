@@ -19,6 +19,7 @@ echo "==> link"
 link() { mkdir -p "$(dirname "$2")"; ln -sfn "$1" "$2"; }
 link "$DOTFILES/mise/config.toml" "$HOME/.config/mise/config.toml"
 link "$DOTFILES/zsh/zshrc"         "$HOME/.zshrc"
+link "$DOTFILES/bin/xdg-open"       "$HOME/.local/bin/xdg-open"
 
 echo "==> bashrc"
 LINE="[ -f $DOTFILES/bash/bashrc ] && . $DOTFILES/bash/bashrc"

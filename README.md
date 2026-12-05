@@ -35,6 +35,7 @@ setup.sh で docker グループに入るので、反映には PowerShell で `w
 | `apt-packages.txt` | OS レベルのパッケージ（1 行 1 つ、`#` でコメント） |
 | `mise/config.toml` | mise で管理する言語・ツール。`~/.config/mise/config.toml` にリンクされる |
 | `zsh/zshrc` | `~/.zshrc` にリンクされる。oh-my-zsh（powerlevel10k、mikoshiba-dev-base と同じ構成）と mise の有効化 |
+| `bin/xdg-open` | `~/.local/bin/xdg-open` にリンクされる。URL やファイルを Windows の既定のアプリで開く（gh や Claude Code のログイン、開発サーバーの `--open` など） |
 | `bash/bashrc` | bash を使うとき用の設定。`~/.bashrc` の末尾から読み込まれる |
 
 ## 追加するとき

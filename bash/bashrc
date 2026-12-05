@@ -2,3 +2,6 @@
 eval "$("$HOME/.local/bin/mise" activate bash)"
 
 export EDITOR=edit
+
+# ブラウザは Windows の既定のものを使う（bin/xdg-open）
+export BROWSER="$HOME/.local/bin/xdg-open"

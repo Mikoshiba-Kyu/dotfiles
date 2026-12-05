@@ -1,0 +1,8 @@
+#!/bin/sh
+# WSL 用の xdg-open: Windows の既定のアプリで開く
+target="$1"
+case "$target" in
+  *://*) ;;                              # URL はそのまま
+  *) target="$(wslpath -w "$target")" ;; # ファイルは Windows のパスに変換
+esac
+exec rundll32.exe url.dll,FileProtocolHandler "$target"
