@@ -2,3 +2,5 @@
 node = "lts"
 python = "latest"   # 固定したくなったら "3.14" など
 gh = "latest"
+bun = "latest"
+uv = "latest"
