@@ -10,7 +10,6 @@ grep -vE '^\s*(#|$)' "$DOTFILES/apt-packages.txt" | xargs sudo apt-get install -
 echo "==> link"
 link() { mkdir -p "$(dirname "$2")"; ln -sfn "$1" "$2"; }
 link "$DOTFILES/mise/config.toml" "$HOME/.config/mise/config.toml"
-link "$DOTFILES/git/gitconfig"    "$HOME/.gitconfig"
 
 echo "==> bashrc"
 LINE="[ -f $DOTFILES/bash/bashrc ] && . $DOTFILES/bash/bashrc"

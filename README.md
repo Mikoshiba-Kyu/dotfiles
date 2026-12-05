@@ -11,6 +11,17 @@ git clone https://github.com/Mikoshiba-Kyu/dotfiles ~/dotfiles
 exec bash
 ```
 
+## 手動で設定するもの
+
+Git の個人設定と GitHub の認証はリポジトリに入れず、環境ごとに手で設定する。
+
+```bash
+git config --global user.name "Mikoshiba-Kyu"
+git config --global user.email "40236427+Mikoshiba-Kyu@users.noreply.github.com"
+gh auth login
+gh auth setup-git
+```
+
 ## 中身
 
 | ファイル | 役割 |
@@ -19,7 +30,6 @@ exec bash
 | `apt-packages.txt` | OS レベルのパッケージ（1 行 1 つ、`#` でコメント） |
 | `mise/config.toml` | mise で管理する言語・ツール。`~/.config/mise/config.toml` にリンクされる |
 | `bash/bashrc` | 自分用のシェル設定。`~/.bashrc` の末尾から読み込まれる |
-| `git/gitconfig` | `~/.gitconfig` にリンクされる |
 
 ## 追加するとき
 

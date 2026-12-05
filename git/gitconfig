@@ -1,7 +1,0 @@
-[user]
-    name = Mikoshiba-Kyu
-    email = 40236427+Mikoshiba-Kyu@users.noreply.github.com
-[init]
-    defaultBranch = main
-[pull]
-    rebase = true
