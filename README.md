@@ -31,7 +31,7 @@ setup.sh で docker グループに入るので、反映には PowerShell で `w
 
 | ファイル | 役割 |
 | --- | --- |
-| `setup.sh` | apt パッケージ、oh-my-zsh と powerlevel10k・プラグイン、設定ファイルのリンク、ログインシェルを zsh に変更、mise と言語の導入。何度実行しても同じ結果になる |
+| `setup.sh` | apt パッケージ、oh-my-zsh と powerlevel10k・プラグイン、設定ファイルのリンク、ログインシェルを zsh に変更、mise と言語の導入、Claude Code（公式インストーラ）の導入。何度実行しても同じ結果になる |
 | `apt-packages.txt` | OS レベルのパッケージ（1 行 1 つ、`#` でコメント） |
 | `mise/config.toml` | mise で管理する言語・ツール。`~/.config/mise/config.toml` にリンクされる |
 | `zsh/zshrc` | `~/.zshrc` にリンクされる。oh-my-zsh（powerlevel10k、mikoshiba-dev-base と同じ構成）と mise の有効化 |

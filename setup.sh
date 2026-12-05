@@ -36,4 +36,7 @@ echo "==> mise"
 [ -x "$HOME/.local/bin/mise" ] || curl -fsSL https://mise.run | sh
 "$HOME/.local/bin/mise" install
 
+echo "==> claude code"
+[ -x "$HOME/.local/bin/claude" ] || curl -fsSL https://claude.ai/install.sh | bash
+
 echo "done. run: exec zsh"
