@@ -11,6 +11,14 @@ git clone https://github.com/Mikoshiba-Kyu/dotfiles ~/dotfiles
 exec zsh
 ```
 
+## 更新するとき
+
+setup.sh は、なければ入れて、あれば新しい版に更新する。dotfiles に何か追加したときも、全部を最新にしたいときも同じコマンドでよい。
+
+```bash
+cd ~/dotfiles && git pull && ./setup.sh
+```
+
 ## 手動で設定するもの
 
 Git の個人設定と GitHub の認証はリポジトリに入れず、環境ごとに手で設定する。
