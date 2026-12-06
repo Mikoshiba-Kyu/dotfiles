@@ -19,6 +19,13 @@ setopt SHARE_HISTORY INC_APPEND_HISTORY
 
 # mise
 eval "$("$HOME/.local/bin/mise" activate zsh)"
+eval "$("$HOME/.local/bin/mise" hook-env -s zsh)"   # 下の初期化で mise のツールを使えるようにする
+
+# fzf（Ctrl+R で履歴検索、Ctrl+T でファイル検索）
+command -v fzf >/dev/null && eval "$(fzf --zsh)"
+
+# zoxide（z <ディレクトリ名の一部> で移動）
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 
 export EDITOR=edit
 

@@ -1,5 +1,12 @@
 # mise
 eval "$("$HOME/.local/bin/mise" activate bash)"
+eval "$("$HOME/.local/bin/mise" hook-env -s bash)"   # 下の初期化で mise のツールを使えるようにする
+
+# fzf（Ctrl+R で履歴検索、Ctrl+T でファイル検索）
+command -v fzf >/dev/null && eval "$(fzf --bash)"
+
+# zoxide（z <ディレクトリ名の一部> で移動）
+command -v zoxide >/dev/null && eval "$(zoxide init bash)"
 
 export EDITOR=edit
 
