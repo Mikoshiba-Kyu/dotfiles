@@ -46,7 +46,7 @@ if [ -x "$MISE" ]; then "$MISE" self-update -y; else curl -fsSL https://mise.run
 "$MISE" install   # config.toml に追加されたものを入れる
 "$MISE" upgrade   # 入っているものを新しい版に更新する
 
-echo "==> claude code（自動更新されるので、なければ入れるだけ）"
+echo "==> claude code"
 [ -x "$HOME/.local/bin/claude" ] || curl -fsSL https://claude.ai/install.sh | bash
 
 echo "done. run: exec zsh"
